@@ -195,7 +195,7 @@ jobs:
           environment-name: cfenv
           create-args: >-
             python=3.14
-            pip
+            pip<26.3
             git
 
       - name: Download and patch sdist
