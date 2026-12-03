@@ -241,10 +241,7 @@ jobs:
               test "$RUNNER_OS" == "Windows" && export _PYPROJECT_EXTERNAL_MAPPING_OVERRIDES='{"dep:generic/patch": "m2-patch"}'
             ;;
             protobuf)
-              # Leftover __attribute__ in sources needs to be patched out
-              echo '#define __attribute__(x)' > "$RUNNER_TEMP/no_gnu_attr.h"
-              export CL="-FI$(cygpath -w "$RUNNER_TEMP/no_gnu_attr.h")"
-              export MSYS2_ENV_CONV_EXCL=CL
+              test "$RUNNER_OS" == "Windows" && echo "::warning::Protobuf requires so many patches to work on Windows (see https://github.com/conda-forge/protobuf-feedstock/tree/main/recipe). This build will fail."
             ;;
             pynacl)
               export SODIUM_INSTALL=system
