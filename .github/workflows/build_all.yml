@@ -79,7 +79,7 @@ jobs:
             python=3.14
             pip
             git
-      
+
       - name: Download and patch sdist
         run: |
           python -m pip install -r requirements.txt
@@ -208,6 +208,67 @@ jobs:
           python -m pyproject_external prepare --out-dir=sdist/_amended ${{ matrix.pkgdata[0]}}
           ls -alh sdist/_amended
 
+      - name: Build time patches and overrides
+        run: |
+          if [[ -d "${CONDA_PREFIX:-x}/Library" ]]; then
+            echo "CMAKE_PREFIX_PATH=$CONDA_PREFIX/Library" >> "$GITHUB_ENV"
+          fi
+          case ${{ matrix.pkgdata[0] }} in
+            cryptography)
+              if [[ "$RUNNER_OS" == "Windows" ]]; then
+                echo "OPENSSL_DIR=$CONDA_PREFIX/Library" >> "$GITHUB_ENV"
+              fi
+            ;;
+            grpcio|grpcio-tools)
+              if [[ "$RUNNER_OS" == "Windows" ]]; then
+                # grpcio has veeery long paths; RUNNER_TEMP is shorter
+                echo "TMPDIR=$RUNNER_TEMP" >> "$GITHUB_ENV"
+                echo "TEMP=$RUNNER_TEMP" >> "$GITHUB_ENV"
+                echo "TMP=$RUNNER_TEMP" >> "$GITHUB_ENV"
+                # Upstream bug with their spawn() patches; setuptools no longer uses spawn()
+                echo "setuptools<84" > "$RUNNER_TEMP/build-constraints.txt"
+                echo "PIP_BUILD_CONSTRAINT=$RUNNER_TEMP/build-constraints.txt" >> "$GITHUB_ENV"
+              fi
+            ;;
+            matplotlib)
+              if [[ "$RUNNER_OS" == "Linux" ]]; then
+                echo "AR=${GCC_AR:-gcc-ar}" >> "$GITHUB_ENV"
+              elif [[ "$RUNNER_OS" == "Windows" ]]; then
+                echo '_PYPROJECT_EXTERNAL_MAPPING_OVERRIDES={"dep:generic/patch": "m2-patch"}' >> "$GITHUB_ENV"
+              fi
+            ;;
+            protobuf)
+              if [[ "$RUNNER_OS" == "Windows" ]]; then
+                echo "::warning::Protobuf requires so many patches to work on Windows (see https://github.com/conda-forge/protobuf-feedstock/tree/main/recipe). This build will fail."
+              fi
+            ;;
+            pynacl)
+              if [[ "$RUNNER_OS" == "Windows" ]]; then
+                echo "SODIUM_INSTALL=system" >> "$GITHUB_ENV"
+              fi
+            ;;
+            scipy)
+              if [[ "$RUNNER_OS" == "Windows" ]]; then
+                echo "_PYPROJECT_EXTERNAL_MAPPING_OVERRIDES<<EOF" >> "$GITHUB_ENV"
+                echo '{
+                  "dep:virtual/compiler/c": "clang_win-64",
+                  "dep:virtual/compiler/cxx": "clangxx_win-64",
+                  "dep:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
+                  "dep:virtual/interface/lapack": "liblapack * *_openblas"
+                }' >> "$GITHUB_ENV"
+                echo "EOF" >> "$GITHUB_ENV"
+              elif [[ "${{ matrix.platform[1] }}" == "conda-forge" ]]; then
+                echo "_PYPROJECT_EXTERNAL_MAPPING_OVERRIDES<<EOF" >> "$GITHUB_ENV"
+                echo '{
+                  "dep:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
+                  "dep:virtual/interface/lapack": "liblapack * *_openblas"
+                }' >> "$GITHUB_ENV"
+                echo "EOF" >> "$GITHUB_ENV"
+              fi
+            ;;
+          esac
+          exit 0
+
       - name: Show external dependencies
         run: |
           name=${{ matrix.pkgdata[0]}}
@@ -222,47 +283,6 @@ jobs:
       - name: Build from sdist
         if: ${{ matrix.platform[2] }}
         run: |
-          # Build time patches
-          test -d "${CONDA_PREFIX:-x}/Library" && export CMAKE_PREFIX_PATH="$CONDA_PREFIX/Library"
-          case ${{ matrix.pkgdata[0] }} in
-            cryptography)
-              test "$RUNNER_OS" == "Windows" && export OPENSSL_DIR="$CONDA_PREFIX/Library"
-            ;;
-            grpcio|grpcio-tools)
-              if [[ "$RUNNER_OS" == "Windows" ]]; then
-                # grpcio has veeery long paths; RUNNER_TEMP is shorter
-                export TMPDIR="$RUNNER_TEMP" TEMP="$RUNNER_TEMP" TMP="$RUNNER_TEMP"
-                # Upstream bug with their spawn() patches; setuptools no longer uses spawn()
-                echo "setuptools<84" > "$RUNNER_TEMP/build-constraints.txt"
-                export PIP_BUILD_CONSTRAINT="$RUNNER_TEMP/build-constraints.txt"
-              fi
-            ;;
-            matplotlib)
-              test "$RUNNER_OS" == "Linux" && export AR="${GCC_AR:-gcc-ar}"
-              test "$RUNNER_OS" == "Windows" && export _PYPROJECT_EXTERNAL_MAPPING_OVERRIDES='{"dep:generic/patch": "m2-patch"}'
-            ;;
-            protobuf)
-              test "$RUNNER_OS" == "Windows" && echo "::warning::Protobuf requires so many patches to work on Windows (see https://github.com/conda-forge/protobuf-feedstock/tree/main/recipe). This build will fail."
-            ;;
-            pynacl)
-              test "$RUNNER_OS" == "Windows" && export SODIUM_INSTALL=system
-            ;;
-            scipy)
-              if [[ "$RUNNER_OS" == "Windows" ]]; then
-                export _PYPROJECT_EXTERNAL_MAPPING_OVERRIDES='{
-                  "dep:virtual/compiler/c": "clang_win-64",
-                  "dep:virtual/compiler/cxx": "clangxx_win-64",
-                  "dep:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
-                  "dep:virtual/interface/lapack": "liblapack * *_openblas"
-                }'
-              elif [[ "${{ matrix.platform[1] }}" == "conda-forge" ]]; then
-                export _PYPROJECT_EXTERNAL_MAPPING_OVERRIDES='{
-                  "dep:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
-                  "dep:virtual/interface/lapack": "liblapack * *_openblas"
-                }'
-              fi
-            ;;
-          esac
           # Dependencies may be installed from wheels, the target package from sdist
           python -m pyproject_external install sdist/_amended/${{ matrix.pkgdata[0] }}-*.tar.gz
 
