@@ -35,13 +35,13 @@ The [scripts](scripts/), CI setup and results in the repo basically do the follo
 2. For each such package, determine its external dependencies and write those
    into a `package_name.toml` file. See [`external_metadata/`](external_metadata/).
 3. In a matrix'ed set of CI jobs, build each package separately from source in
-   a clean Docker container, with the external dependencies being installed
-   with a "system" package manager. This is currently done for three package
-   managers and distros: `dnf` (Fedora), `pacman` (Arch Linux), and
-   `micromamba` (conda-forge). The CI jobs do roughly the following:
+   with the external dependencies being installed with a "system" package manager.
+   This is currently done for these package managers and distros: `dnf` (Fedora),
+   `pacman` (Arch Linux), `apt` (Ubuntu), and `micromamba` (conda-forge on Linux
+   and Windows). The CI jobs do roughly the following:
 
-   - Spin up a clean Docker container for the base OS
-   - Install `python` with the system package manager
+   - Linux only: Spin up a clean Docker container for the base OS
+   - Install `python` with the configured package manager
    - Download the sdist for the latest release of the package being built from PyPI
    - Patch the sdist to append the `[external]` metadata at the end of
      `pyproject.toml` (for packages without a `pyproject.toml`, inject a basic
