@@ -237,7 +237,7 @@ jobs:
               fi
             ;;
             matplotlib)
-              test "$RUNNER_OS" == "Linux" && export AR="${GCC_AR:gcc-ar}"
+              test "$RUNNER_OS" == "Linux" && export AR="${GCC_AR:-gcc-ar}"
               test "$RUNNER_OS" == "Windows" && export _PYPROJECT_EXTERNAL_MAPPING_OVERRIDES='{"dep:generic/patch": "m2-patch"}'
             ;;
             protobuf)
@@ -259,6 +259,7 @@ jobs:
                   "dep:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
                   "dep:virtual/interface/lapack": "liblapack * *_openblas"
                 }'
+              fi
             ;;
           esac
           # Dependencies may be installed from wheels, the target package from sdist
