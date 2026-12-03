@@ -47,6 +47,8 @@ jobs:
     defaults:
       run:
         shell: bash -el {0}
+    env:
+      MAMBA_PINNED_PACKAGES: "python 3.14.*"
     name: ${{ matrix.pkgdata[0] }}, ${{ matrix.platform[1] }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -75,9 +77,10 @@ jobs:
         uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
         with:
           environment-name: cfenv
+          # pip pin matches pyproject-external reqs
           create-args: >-
             python=3.14
-            pip
+            pip<26
             git
 
       - name: Download and patch sdist
@@ -267,7 +270,6 @@ jobs:
               fi
             ;;
           esac
-          exit 0
 
       - name: Show external dependencies
         run: |
