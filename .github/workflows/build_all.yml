@@ -195,9 +195,10 @@ jobs:
         uses: mamba-org/setup-micromamba@f457c30a868e4760d3a6fcea5f25dc655b8edf39  # v3.2.1
         with:
           environment-name: cfenv
+          # pip pin matches pyproject-external reqs
           create-args: >-
             python=3.14
-            pip<26  # match pyproject-external reqs
+            pip<26
             git
 
       - name: Download and patch sdist
