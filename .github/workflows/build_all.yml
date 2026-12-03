@@ -29,17 +29,16 @@ concurrency:
 
 jobs:
   smoketest:
-    if: false
     # Build only one package per distro, to avoid spinning up a ton of jobs if
     # something simple is broken.
     strategy:
       fail-fast: false
       matrix:
         platform:
-          # - ["archlinux:latest", "Arch"]
-          # - ["fedora:44", "Fedora"]
+          - ["archlinux:latest", "Arch"]
+          - ["fedora:44", "Fedora"]
           - ["archlinux:latest", "conda-forge"]
-          # - ["ubuntu:26.04", "Ubuntu"]
+          - ["ubuntu:26.04", "Ubuntu"]
           - ["windows-latest", "conda-forge-windows"]
         pkgdata:
           - [cryptography, cryptography]
@@ -107,7 +106,7 @@ jobs:
           python -c "import ${{ matrix.pkgdata[1] }}"
 
   with_external_metadata:
-    # needs: smoketest
+    needs: smoketest
     if: github.repository == 'rgommers/external-deps-build'
     strategy:
       fail-fast: false
@@ -117,10 +116,10 @@ jobs:
           # use-external=false will have a lot of failures; only uncomment if
           # you're interested in seeing what the current baseline is.
           #- ["archlinux:latest", "Arch", false]  # baseline
-          # - ["archlinux:latest", "Arch", true]
-          # - ["fedora:44", "Fedora", true]
-          # - ["archlinux:latest", "conda-forge", true]
-          # - ["ubuntu:26.04", "Ubuntu", true]
+          - ["archlinux:latest", "Arch", true]
+          - ["fedora:44", "Fedora", true]
+          - ["archlinux:latest", "conda-forge", true]
+          - ["ubuntu:26.04", "Ubuntu", true]
           - ["windows-latest", "conda-forge-windows", true]
         pkgdata:
           # [package-name (must be normalized with lowercase and only dashes), import-name]
