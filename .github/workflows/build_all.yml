@@ -166,6 +166,8 @@ jobs:
     defaults:
       run:
         shell: bash -el {0}
+    env:
+      MAMBA_PINNED_PACKAGES: "python 3.14.*"
     name: ${{ matrix.pkgdata[0] }}, ${{ matrix.platform[1] }}, ${{ matrix.platform[2] }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -195,7 +197,7 @@ jobs:
           environment-name: cfenv
           create-args: >-
             python=3.14
-            pip<26.3
+            pip<26  # match pyproject-external reqs
             git
 
       - name: Download and patch sdist
