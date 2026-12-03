@@ -245,7 +245,7 @@ jobs:
               test "$RUNNER_OS" == "Windows" && echo "::warning::Protobuf requires so many patches to work on Windows (see https://github.com/conda-forge/protobuf-feedstock/tree/main/recipe). This build will fail."
             ;;
             pynacl)
-              export SODIUM_INSTALL=system
+              test "$RUNNER_OS" == "Windows" && export SODIUM_INSTALL=system
             ;;
             scipy)
               if [[ "$RUNNER_OS" == "Windows" ]]; then
