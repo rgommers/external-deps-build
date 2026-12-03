@@ -247,7 +247,12 @@ jobs:
               export SODIUM_INSTALL=system
             ;;
             scipy)
-              export _PYPROJECT_EXTERNAL_MAPPING_OVERRIDES='{"dep:virtual/compiler/c": "clang_win-64", "dep:virtual/compiler/cxx": "clangxx_win-64" "dep:virtual/interface/blas": ["openblas", "libblas * *_openblas"], "dep:virtual/interface/lapack": ["liblapack * *_openblas"]}'
+              export _PYPROJECT_EXTERNAL_MAPPING_OVERRIDES='{
+                "dep:virtual/compiler/c": "clang_win-64",
+                "dep:virtual/compiler/cxx": "clangxx_win-64",
+                "dep:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
+                "dep:virtual/interface/lapack": "liblapack * *_openblas"
+              }'
             ;;
           esac
           # Dependencies may be installed from wheels, the target package from sdist
