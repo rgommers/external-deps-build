@@ -241,7 +241,7 @@ jobs:
               test "$RUNNER_OS" == "Windows" && export _PYPROJECT_EXTERNAL_MAPPING_OVERRIDES='{"dep:generic/patch": "m2-patch"}'
             ;;
             protobuf)
-              test "$RUNNER_OS" == "Windows" && export _PYPROJECT_EXTERNAL_MAPPING_OVERRIDES='{"dep:virtual/compiler/c": "clang"}'
+              test "$RUNNER_OS" == "Windows" && export _PYPROJECT_EXTERNAL_MAPPING_OVERRIDES='{"dep:virtual/compiler/c": "clang_win-64"}'
             ;;
             pynacl)
               export SODIUM_INSTALL=system
