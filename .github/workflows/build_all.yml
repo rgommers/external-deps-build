@@ -255,7 +255,7 @@ jobs:
                   "dep:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
                   "dep:virtual/interface/lapack": "liblapack * *_openblas"
                 }'
-              else
+              elif [[ "${{ matrix.platform[1] }}" == "conda-forge" ]]; then
                 export _PYPROJECT_EXTERNAL_MAPPING_OVERRIDES='{
                   "dep:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
                   "dep:virtual/interface/lapack": "liblapack * *_openblas"
