@@ -1,3 +1,4 @@
-pyproject-external>=0.1.17
+# TODO: Temporary, while the `new-toml` branches are reviewed. Revert to `pyproject-external>=0.1.17`.
+pyproject-external @ git+https://github.com/jaimergp/pyproject-external.git@new-toml
 # Use this for debugging from open PRs
 # git+https://github.com/jaimergp/pyproject-external.git@BRANCH-NAME-HERE#egg=pyproject-external
