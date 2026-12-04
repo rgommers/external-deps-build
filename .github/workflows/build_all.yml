@@ -102,6 +102,9 @@ jobs:
       - name: Build from sdist
         run: |
           # Dependencies may be installed from wheels, the target package from sdist
+          # Windows location is non-standard in the eyes of OpenSSL, and they do recommend
+          # this workaround in these cases.
+          # See: https://cryptography.io/en/latest/installation/#building-cryptography-on-windows
           test -d "${CONDA_PREFIX:-x}/Library" && export OPENSSL_DIR="$CONDA_PREFIX/Library"
           python -m pyproject_external install sdist/_amended/${{ matrix.pkgdata[0] }}-*.tar.gz
 
