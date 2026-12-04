@@ -1,9 +1,7 @@
-[external]
-build-requires = [
-  "dep:virtual/compiler/c",
-]
-host-requires = [
-  "dep:generic/libxml2",
-  "dep:generic/libxslt",
-  "dep:generic/zlib",
-]
+[external.build-requires]
+"pkg:virtual/compiler/c" = "*"
+
+[external.host-requires]
+"pkg:generic/libxml2" = "*"
+"pkg:generic/libxslt" = "*"
+"pkg:generic/zlib" = "*"

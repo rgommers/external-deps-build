@@ -1,4 +1,2 @@
-[external]
-build-requires = [
-  "dep:virtual/compiler/rust",
-]
+[external.build-requires]
+"pkg:virtual/compiler/rust" = "*"

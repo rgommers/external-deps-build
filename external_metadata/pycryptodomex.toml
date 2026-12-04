@@ -1,9 +1,5 @@
-[external]
-build-requires = [
-  "dep:virtual/compiler/c",
-]
+[external.build-requires]
+"pkg:virtual/compiler/c" = "*"
 
-[external.optional-dependencies]
-extra = [
-  "dep:generic/gmp",
-]
+[external.optional-dependencies.extra]
+"pkg:generic/gmp" = "*"

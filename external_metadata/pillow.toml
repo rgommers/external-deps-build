@@ -1,22 +1,18 @@
-[external]
-build-requires = [
-  "dep:virtual/compiler/c",
-  "dep:generic/pkg-config",
-]
-host-requires = [
-  "dep:generic/libjpeg",
-  "dep:generic/zlib",
-]
+[external.build-requires]
+"pkg:virtual/compiler/c" = "*"
+"pkg:generic/pkg-config" = "*"
 
-[external.optional-host-requires]
-extra = [
-  "dep:generic/lcms2",
-  "dep:generic/freetype",
-  "dep:generic/libimagequant",
-  "dep:generic/libraqm",
-  "dep:generic/libtiff",
-  "dep:generic/libxcb",
-  "dep:generic/libwebp",
-  "dep:generic/openjpeg@>=2.0",
-  "dep:generic/tk",
-]
+[external.host-requires]
+"pkg:generic/libjpeg" = "*"
+"pkg:generic/zlib" = "*"
+
+[external.optional-host-requires.extra]
+"pkg:generic/lcms2" = "*"
+"pkg:generic/freetype" = "*"
+"pkg:generic/libimagequant" = "*"
+"pkg:generic/libraqm" = "*"
+"pkg:generic/libtiff" = "*"
+"pkg:generic/libxcb" = "*"
+"pkg:generic/libwebp" = "*"
+"pkg:generic/openjpeg" = ">=2.0"
+"pkg:generic/tk" = "*"

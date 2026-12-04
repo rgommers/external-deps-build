@@ -1,11 +1,9 @@
-[external]
-build-requires = [
-  "dep:virtual/compiler/c",
-  "dep:virtual/compiler/cxx",
-  "dep:generic/ninja",
-  "dep:generic/pkg-config",
-]
-host-requires = [
-  "dep:virtual/interface/blas",
-  "dep:virtual/interface/lapack",
-]
+[external.build-requires]
+"pkg:virtual/compiler/c" = "*"
+"pkg:virtual/compiler/cxx" = "*"
+"pkg:generic/ninja" = "*"
+"pkg:generic/pkg-config" = "*"
+
+[external.host-requires]
+"pkg:virtual/interface/blas" = "*"
+"pkg:virtual/interface/lapack" = "*"

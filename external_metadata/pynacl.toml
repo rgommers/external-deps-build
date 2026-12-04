@@ -1,5 +1,3 @@
-[external]
-build-requires = [
-  "dep:virtual/compiler/c",
-  "dep:generic/make",
-]
+[external.build-requires]
+"pkg:virtual/compiler/c" = "*"
+"pkg:generic/make" = "*"
