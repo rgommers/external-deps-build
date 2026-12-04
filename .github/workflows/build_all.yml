@@ -240,7 +240,7 @@ jobs:
               if [[ "$RUNNER_OS" == "Linux" ]]; then
                 echo "AR=${GCC_AR:-gcc-ar}" >> "$GITHUB_ENV"
               elif [[ "$RUNNER_OS" == "Windows" ]]; then
-                echo '_PYPROJECT_EXTERNAL_MAPPING_OVERRIDES={"dep:generic/patch": "m2-patch"}' >> "$GITHUB_ENV"
+                echo '_PYPROJECT_EXTERNAL_MAPPING_OVERRIDES={"pkg:generic/patch": "m2-patch"}' >> "$GITHUB_ENV"
               fi
             ;;
             protobuf)
@@ -257,17 +257,17 @@ jobs:
               if [[ "$RUNNER_OS" == "Windows" ]]; then
                 echo "_PYPROJECT_EXTERNAL_MAPPING_OVERRIDES<<EOF" >> "$GITHUB_ENV"
                 echo '{
-                  "dep:virtual/compiler/c": "clang_win-64",
-                  "dep:virtual/compiler/cxx": "clangxx_win-64",
-                  "dep:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
-                  "dep:virtual/interface/lapack": "liblapack * *_openblas"
+                  "pkg:virtual/compiler/c": "clang_win-64",
+                  "pkg:virtual/compiler/cxx": "clangxx_win-64",
+                  "pkg:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
+                  "pkg:virtual/interface/lapack": "liblapack * *_openblas"
                 }' >> "$GITHUB_ENV"
                 echo "EOF" >> "$GITHUB_ENV"
               elif [[ "${{ matrix.platform[1] }}" == "conda-forge" ]]; then
                 echo "_PYPROJECT_EXTERNAL_MAPPING_OVERRIDES<<EOF" >> "$GITHUB_ENV"
                 echo '{
-                  "dep:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
-                  "dep:virtual/interface/lapack": "liblapack * *_openblas"
+                  "pkg:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
+                  "pkg:virtual/interface/lapack": "liblapack * *_openblas"
                 }' >> "$GITHUB_ENV"
                 echo "EOF" >> "$GITHUB_ENV"
               fi

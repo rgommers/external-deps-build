@@ -1,6 +1,6 @@
 [external.build-requires]
 "pkg:virtual/compiler/c" = "*"
-"dep:generic/pkg-config" = "*"
+"pkg:generic/pkg-config" = "*"
 
 [external.host-requires]
 "pkg:generic/libxml2" = "*"

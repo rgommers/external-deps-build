@@ -3,4 +3,4 @@
 "pkg:generic/make" = "*"
 
 [external.host-requires]
-"dep:generic/libsodium" = "*"
+"pkg:generic/libsodium" = "*"
