@@ -9,7 +9,7 @@ build-requires = [
 host-requires = [
   "dep:generic/arrow",
   "dep:generic/zlib",
-  "dep:generic/llvm@<20",
+  "dep:generic/llvm",
 ]
 
 # PyArrow has many optional dependencies (see `PYARROW_WITH_*` env vars in
