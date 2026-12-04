@@ -1,8 +1,5 @@
-[external]
-build-requires = [
-  "dep:virtual/compiler/c",
-]
+[external.build-requires]
+"pkg:virtual/compiler/c" = "*"
 
-host-requires = [
-  "dep:generic/libyaml",
-]
+[external.host-requires]
+"pkg:generic/libyaml" = "*"
