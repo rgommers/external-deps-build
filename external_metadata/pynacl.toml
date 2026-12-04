@@ -1,3 +1,6 @@
 [external.build-requires]
 "pkg:virtual/compiler/c" = "*"
 "pkg:generic/make" = "*"
+
+[external.host-requires]
+"dep:generic/libsodium" = "*"
