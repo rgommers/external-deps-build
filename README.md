@@ -59,17 +59,18 @@ The [scripts](scripts/), CI setup and results in the repo basically do the follo
 
 ## Results
 
-*These are the main results as of <!-- DATE -->25 Sep 2026<!-- /DATE -->.*
+*These are the main results as of <!-- DATE -->08 Dec 2026<!-- /DATE -->.*
 
 Overall number of successful builds per distro:
 
 <!-- DISTRO_TABLE -->
-| distro      | success   |
-|:------------|:----------|
-| Arch        | 36/37     |
-| Fedora      | 35/37     |
-| Ubuntu      | 35/37     |
-| conda-forge | 35/37     |
+| distro              | success   |
+|:--------------------|:----------|
+| Arch                | 37/37     |
+| Fedora              | 35/37     |
+| Ubuntu              | 35/37     |
+| conda-forge         | 37/37     |
+| conda-forge-windows | 36/37     |
 <!-- /DISTRO_TABLE -->
 
 
@@ -78,63 +79,63 @@ Average CI job duration per package for the heaviest builds:
 <!-- DURATION_TABLE -->
 | package       | duration   |
 |:--------------|:-----------|
-| grpcio        | 15m 31s    |
-| scipy         | 8m 51s     |
-| grpcio-tools  | 6m 8s      |
-| pyarrow       | 4m 20s     |
-| numpy         | 4m 9s      |
-| pandas        | 3m 38s     |
-| scikit-learn  | 3m 14s     |
-| pydantic-core | 3m 13s     |
-| matplotlib    | 2m 40s     |
-| pynacl        | 2m 35s     |
-| lxml          | 2m 10s     |
-| cryptography  | 1m 41s     |
+| grpcio        | 22m 13s    |
+| scipy         | 14m 3s     |
+| grpcio-tools  | 8m 2s      |
+| pyarrow       | 6m 40s     |
+| pandas        | 4m 38s     |
+| numpy         | 3m 31s     |
+| scikit-learn  | 3m 23s     |
+| pydantic-core | 3m 15s     |
+| matplotlib    | 3m 14s     |
+| lxml          | 3m 7s      |
+| pynacl        | 2m 13s     |
+| cryptography  | 2m 2s      |
 <!-- /DURATION_TABLE -->
 
 
 Per-package success/failure:
 
 <!-- SUCCESS_TABLE -->
-| package            | Arch               | conda-forge        | Ubuntu             | Fedora             |
-|:-------------------|:-------------------|:-------------------|:-------------------|:-------------------|
-| charset-normalizer | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| cryptography       | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| pyyaml             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| numpy              | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| protobuf           | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| pandas             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| markupsafe         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| cffi               | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| psutil             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| lxml               | :x:                | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| sqlalchemy         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| aiohttp            | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| grpcio             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| pyarrow            | :heavy_check_mark: | :x:                | :x:                | :x:                |
-| wrapt              | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| frozenlist         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| coverage           | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| pillow             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| greenlet           | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| yarl               | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| multidict          | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| scipy              | :heavy_check_mark: | :x:                | :x:                | :x:                |
-| httptools          | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| pynacl             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| psycopg2-binary    | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| rpds-py            | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| bcrypt             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| scikit-learn       | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| msgpack            | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| matplotlib         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| regex              | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| kiwisolver         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| pydantic-core      | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| pyrsistent         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| grpcio-tools       | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| pycryptodomex      | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
-| google-crc32c      | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+| package            | Arch               | conda-forge        | Fedora             | conda-forge-windows   | Ubuntu             |
+|:-------------------|:-------------------|:-------------------|:-------------------|:----------------------|:-------------------|
+| charset-normalizer | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| cryptography       | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| pyyaml             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| numpy              | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| protobuf           | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :x:                   | :heavy_check_mark: |
+| pandas             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| markupsafe         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| cffi               | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| psutil             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| lxml               | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| sqlalchemy         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| aiohttp            | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| grpcio             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| pyarrow            | :heavy_check_mark: | :heavy_check_mark: | :x:                | :heavy_check_mark:    | :x:                |
+| wrapt              | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| frozenlist         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| coverage           | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| pillow             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| greenlet           | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| yarl               | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| multidict          | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| scipy              | :heavy_check_mark: | :heavy_check_mark: | :x:                | :heavy_check_mark:    | :x:                |
+| httptools          | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| pynacl             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| psycopg2-binary    | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| rpds-py            | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| bcrypt             | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| scikit-learn       | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| msgpack            | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| matplotlib         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| regex              | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| kiwisolver         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| pydantic-core      | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| pyrsistent         | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| grpcio-tools       | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| pycryptodomex      | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
+| google-crc32c      | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:    | :heavy_check_mark: |
 <!-- /SUCCESS_TABLE -->
 
 
