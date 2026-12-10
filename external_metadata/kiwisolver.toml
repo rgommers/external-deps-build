@@ -1,4 +1,2 @@
-[external]
-build-requires = [
-  "dep:virtual/compiler/cxx",
-]
+[external.build-requires]
+"pkg:virtual/compiler/cxx" = "*"
