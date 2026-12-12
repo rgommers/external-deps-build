@@ -178,7 +178,7 @@ jobs:
                 echo "_PYPROJECT_EXTERNAL_MAPPING_OVERRIDES<<EOF" >> "$GITHUB_ENV"
                 echo '{
                   "pkg:virtual/compiler/c": "clang_win-64",
-                  "pkg:virtual/compiler/cxx": "clangxx_win-64",
+                  "pkg:virtual/compiler/cpp": "clangxx_win-64",
                   "pkg:virtual/interface/blas": ["openblas", "libblas * *_openblas"],
                   "pkg:virtual/interface/lapack": "liblapack * *_openblas"
                 }' >> "$GITHUB_ENV"

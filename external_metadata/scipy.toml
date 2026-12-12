@@ -1,6 +1,6 @@
 [external.build-requires]
 "pkg:virtual/compiler/c" = "*"
-"pkg:virtual/compiler/cxx" = "*"
+"pkg:virtual/compiler/cpp" = "*"
 "pkg:virtual/compiler/fortran" = "*"
 "pkg:generic/ninja" = "*"
 "pkg:generic/pkg-config" = "*"
