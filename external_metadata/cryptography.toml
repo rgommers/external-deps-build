@@ -1,10 +1,8 @@
-[external]
-build-requires = [
-  "dep:virtual/compiler/c",
-  "dep:virtual/compiler/rust",
-  "dep:generic/pkg-config",
-]
-host-requires = [
-  "dep:generic/openssl",
-  "dep:generic/libffi",
-]
+[external.build-requires]
+"pkg:virtual/compiler/c" = "*"
+"pkg:virtual/compiler/rust" = "*"
+"pkg:generic/pkg-config" = "*"
+
+[external.host-requires]
+"pkg:generic/openssl" = "*"
+"pkg:generic/libffi" = "*"

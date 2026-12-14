@@ -10,11 +10,10 @@ pip install <package-name> --no-binary <package-name>
 ```
 
 The purpose of the name mapping mechanism is to translate `[external]` metadata,
-which uses [PURL (Package URLs)](https://github.com/package-url/purl-spec)-like
-identifiers (`dep:`) plus "virtual dependencies" for more abstract requirements like "a
-C++ compiler", into system package manager specific package names.
+which uses [PURL (Package URLs)](https://github.com/package-url/purl-spec),
+into package names the system package manager can understand.
 
-The CLI interface to the name mapping mechanism (available in 
+The CLI interface to the name mapping mechanism (available in
 [`external-metadata-mappings`][2]) is provided by the [`pyproject-external`][1]
 library (`python -m pyproject_external`). It can also show install commands specific
 to the system package manager, which is potentially useful for end users.

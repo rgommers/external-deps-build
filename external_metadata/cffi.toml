@@ -1,7 +1,5 @@
-[external]
-build-requires = [
-  "dep:virtual/compiler/c",
-]
-host-requires = [
-  "dep:generic/libffi",
-]
+[external.build-requires]
+"pkg:virtual/compiler/c" = "*"
+
+[external.host-requires]
+"pkg:generic/libffi" = "*"
